@@ -9,54 +9,57 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg:#0b0f19; --surf:rgba(19,26,42,.88); --hov:rgba(26,35,56,.95); --bdr:rgba(255,255,255,.12); --acc:#6366f1; --txt:#f8fafc; --mut:#94a3b8; }
-    body.t-light { --bg:#f1f5f9; --surf:rgba(255,255,255,.92); --hov:#fff; --bdr:rgba(15,23,42,.12); --acc:#4f46e5; --txt:#0f172a; --mut:#475569; }
-    body.t-crimson { --bg:#14080c; --surf:rgba(34,12,20,.88); --hov:rgba(48,16,28,.95); --bdr:rgba(244,63,94,.25); --acc:#e11d48; --txt:#fff1f2; --mut:#fda4af; }
-    body.t-ocean { --bg:#04131c; --surf:rgba(8,32,46,.88); --hov:rgba(12,45,64,.95); --bdr:rgba(14,165,233,.25); --acc:#0284c7; --txt:#f0f9ff; --mut:#7dd3fc; }
-    body.t-emerald { --bg:#05140d; --surf:rgba(10,34,23,.88); --hov:rgba(15,48,33,.95); --bdr:rgba(16,185,129,.25); --acc:#10b981; --txt:#ecfdf5; --mut:#6ee7b7; }
-    body.t-sunset { --bg:#170d06; --surf:rgba(38,21,10,.88); --hov:rgba(54,30,14,.95); --bdr:rgba(249,115,22,.25); --acc:#f97316; --txt:#fff7ed; --mut:#fdba74; }
+    :root { --bg:#090d16; --surf:rgba(17,24,39,.82); --hov:rgba(30,41,59,.95); --bdr:rgba(255,255,255,.1); --acc:#6366f1; --txt:#f8fafc; --mut:#94a3b8; }
+    body.t-light { --bg:#f1f5f9; --surf:rgba(255,255,255,.88); --hov:#fff; --bdr:rgba(15,23,42,.1); --acc:#4f46e5; --txt:#0f172a; --mut:#64748b; }
+    body.t-crimson { --bg:#12060a; --surf:rgba(32,10,18,.85); --hov:rgba(48,15,27,.95); --bdr:rgba(244,63,94,.2); --acc:#e11d48; --txt:#fff1f2; --mut:#fda4af; }
+    body.t-ocean { --bg:#04111a; --surf:rgba(8,29,43,.85); --hov:rgba(12,44,65,.95); --bdr:rgba(14,165,233,.2); --acc:#0284c7; --txt:#f0f9ff; --mut:#7dd3fc; }
+    body.t-emerald { --bg:#04120c; --surf:rgba(9,31,21,.85); --hov:rgba(14,46,31,.95); --bdr:rgba(16,185,129,.2); --acc:#10b981; --txt:#ecfdf5; --mut:#6ee7b7; }
+    body.t-sunset { --bg:#140b05; --surf:rgba(35,19,9,.85); --hov:rgba(52,28,13,.95); --bdr:rgba(249,115,22,.2); --acc:#f97316; --txt:#fff7ed; --mut:#fdba74; }
     * { box-sizing: border-box; }
-    body { font-family:'Inter',sans-serif; background:var(--bg) center/cover fixed; color:var(--txt); margin:0; padding:1.5rem; min-height:100vh; transition:.2s; }
-    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; max-width:1180px; margin:0 auto 2rem; padding-bottom:1rem; border-bottom:1px solid var(--bdr); }
-    h1 { font-family:'Pacifico',cursive; font-weight:400; font-size:2.1rem; margin:0; background:linear-gradient(135deg,#818cf8,#c084fc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; cursor:pointer; padding-right:6px; }
-    .tabs { display:flex; flex-wrap:wrap; gap:.35rem; background:var(--surf); backdrop-filter:blur(10px); padding:.35rem; border-radius:14px; border:1px solid var(--bdr); }
-    .tab { background:none; border:none; color:var(--mut); padding:.5rem .9rem; border-radius:10px; font-weight:600; font-size:.85rem; cursor:pointer; }
-    .tab:hover { color:var(--txt); }
+    body { font-family:'Inter',sans-serif; background:var(--bg) center/cover fixed; color:var(--txt); margin:0; padding:0; min-height:100vh; transition:.2s; }
+    .navbar { position:sticky; top:1rem; z-index:50; max-width:1140px; margin:1rem auto 0; padding:.65rem 1.25rem; background:var(--surf); backdrop-filter:blur(16px); border:1px solid var(--bdr); border-radius:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; box-shadow:0 12px 32px rgba(0,0,0,.25); }
+    .cursive { font-family:'Pacifico',cursive; font-weight:400; background:linear-gradient(135deg,#818cf8,#e879f9); -webkit-background-clip:text; -webkit-text-fill-color:transparent; padding-right:8px; }
+    .logo { font-size:1.75rem; cursor:pointer; }
+    .tabs { display:flex; flex-wrap:wrap; gap:.25rem; }
+    .tab { background:none; border:none; color:var(--mut); padding:.45rem .85rem; border-radius:10px; font-weight:600; font-size:.85rem; cursor:pointer; }
+    .tab:hover { color:var(--txt); background:rgba(255,255,255,.05); }
     .tab.active { background:var(--acc); color:#fff; }
-    .acts { display:flex; flex-wrap:wrap; gap:.5rem; }
-    .btn, input, select, textarea { font-family:inherit; background:var(--surf); backdrop-filter:blur(10px); color:var(--txt); border:1px solid var(--bdr); padding:.6rem .95rem; border-radius:10px; font-size:.85rem; font-weight:600; }
+    .acts { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .btn, input, select, textarea { font-family:inherit; background:var(--surf); color:var(--txt); border:1px solid var(--bdr); padding:.5rem .9rem; border-radius:10px; font-size:.84rem; font-weight:600; }
     .btn { cursor:pointer; }
     .btn:hover, input:focus, select:focus, textarea:focus { border-color:var(--acc); outline:none; }
     .pri { background:var(--acc); border-color:var(--acc); color:#fff; }
     .dan { border-color:#ef4444; color:#ef4444; }
     .dan:hover { background:#ef4444; color:#fff; }
-    .wrap { max-width:1180px; margin:0 auto; }
-    .srow { display:flex; gap:.75rem; margin-bottom:1.75rem; }
-    .srow input { width:100%; padding:.8rem 1rem; font-weight:400; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem; }
-    .card { background:var(--surf); backdrop-filter:blur(10px); padding:1.4rem; border-radius:16px; border:1px solid var(--bdr); display:flex; flex-direction:column; justify-content:space-between; position:relative; cursor:pointer; transition:.2s; }
+    .wrap { max-width:1140px; margin:0 auto; padding:2rem 1.25rem 3rem; }
+    .hero { text-align:center; margin:1.25rem auto 2.25rem; max-width:620px; }
+    .hero h1 { font-size:3.2rem; margin:0 0 .4rem; line-height:1.25; }
+    .hero p { color:var(--mut); font-size:.95rem; margin:0 0 1.4rem; }
+    .srow { display:flex; gap:.6rem; background:var(--surf); backdrop-filter:blur(14px); padding:.45rem; border-radius:14px; border:1px solid var(--bdr); }
+    .srow input { width:100%; border:none; background:transparent; padding:.65rem .9rem; font-size:.95rem; font-weight:400; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:1.15rem; }
+    .card { background:var(--surf); backdrop-filter:blur(12px); padding:1.35rem; border-radius:16px; border:1px solid var(--bdr); display:flex; flex-direction:column; justify-content:space-between; position:relative; cursor:pointer; transition:.2s; }
     .card:hover { transform:translateY(-4px); border-color:var(--acc); background:var(--hov); }
-    .card h3 { margin:0 0 .4rem; font-size:1.05rem; }
-    .card p { margin:0 0 1rem; font-size:.84rem; color:var(--mut); }
-    .tag { align-self:flex-start; font-size:.7rem; background:rgba(0,0,0,.25); color:var(--mut); padding:.25rem .7rem; border-radius:999px; border:1px solid var(--bdr); text-transform:uppercase; }
+    .card h3 { margin:0 0 .35rem; font-size:1.02rem; }
+    .card p { margin:0 0 1rem; font-size:.82rem; color:var(--mut); line-height:1.4; }
+    .tag { align-self:flex-start; font-size:.68rem; font-weight:700; background:rgba(99,102,241,.15); color:var(--acc); padding:.25rem .65rem; border-radius:999px; text-transform:uppercase; }
     .del { position:absolute; top:10px; right:10px; background:none; border:none; color:var(--mut); cursor:pointer; font-size:.85rem; }
     .del:hover { color:#ef4444; }
-    #set-view { display:none; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
-    .sbox { background:var(--surf); backdrop-filter:blur(10px); border:1px solid var(--bdr); border-radius:16px; padding:1.5rem; display:flex; flex-direction:column; gap:.8rem; }
+    #set-view { display:none; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.25rem; }
+    .sbox { background:var(--surf); backdrop-filter:blur(12px); border:1px solid var(--bdr); border-radius:16px; padding:1.4rem; display:flex; flex-direction:column; gap:.8rem; }
     .sbox h3, .sbox p { margin:0; }
-    .sbox p { font-size:.85rem; color:var(--mut); }
+    .sbox p { font-size:.84rem; color:var(--mut); }
     #play-box { display:none; }
     iframe { width:100%; height:78vh; border:1px solid var(--bdr); border-radius:16px; background:#000; }
   </style>
 </head>
 <body>
-  <header>
-    <h1 onclick="goSec('all', document.querySelector('.tab'))">MediaHub</h1>
+  <header class="navbar">
+    <div class="cursive logo" onclick="goSec('all', document.querySelector('.tab'))">MediaHub</div>
     <nav class="tabs">
       <button class="tab active" onclick="goSec('all', this)">Home</button>
       <button class="tab" onclick="goSec('games', this)">Games</button>
       <button class="tab" onclick="goSec('movies', this)">Movies & TV</button>
-      <button class="tab" onclick="goSec('music', this)">Music</button>
       <button class="tab" onclick="goSec('chat', this)">Chat</button>
       <button class="tab" onclick="goSec('apps', this)">Apps</button>
       <button class="tab" onclick="goSec('settings', this)">Settings</button>
@@ -70,11 +73,15 @@
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="srow" id="sbar">
-      <input id="q" onkeyup="filter()" placeholder="Search games, movies, music, chat, or apps...">
-      <button class="btn pri" style="white-space:nowrap" onclick="addLink()">+ Add Link</button>
-    </div>
+  <main class="wrap">
+    <section class="hero" id="hero-sec">
+      <h1 class="cursive">MediaHub</h1>
+      <p>Games, streaming, chat, and tools — all in one clean dashboard.</p>
+      <div class="srow">
+        <input id="q" onkeyup="filter()" placeholder="Search games, movies, chat, or apps...">
+        <button class="btn pri" style="white-space:nowrap" onclick="addLink()">+ Add Link</button>
+      </div>
+    </section>
 
     <div class="grid" id="grid"></div>
 
@@ -102,7 +109,8 @@
         <input id="wp-url" placeholder="https://example.com">
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn pri" onclick="wpLink()">Apply URL</button>
-          <label class="btn" style="display:inline-block">Upload<input type="file" accept="image/*" hidden onchange="wpFile(event)"></label>
+          <button class="btn" onclick="document.getElementById('wp-in').click()">Upload</button>
+          <input id="wp-in" type="file" accept="image/*" style="display:none" onchange="wpFile(event)">
           <button class="btn" onclick="wpReset()">Reset</button>
         </div>
       </div>
@@ -139,16 +147,9 @@
     <div id="play-box">
       <iframe id="frm" src="" allow="autoplay; fullscreen; microphone; camera" allowfullscreen></iframe>
     </div>
-  </div>
+  </main>
 
   <script src="games.js"></script>
   <script src="movies.js"></script>
   <script>
     const cloaks = {
-      studychase:{t:"StudyChase - Social Studies, Math, Science, Language Arts, Spanish, French, More",i:"https://google.com"},
-      newtab:{t:"New Tab",i:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"},
-      drive:{t:"My Drive - Google Drive",i:"https://gstatic.com"},
-      google:{t:"Google",i:"https://google.com"},
-      clever:{t:"Clever | Portal",i:"https://google.com"},
-      flocabulary:{t:"Flocabulary - Educational Hip-Hop",i:"https://google.com"},
-
