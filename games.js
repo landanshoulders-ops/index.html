@@ -313,3 +313,4 @@
       <div class="settings-box">
         <h3>Appearance & Panic Key</h3>
 
+{ name: "Midas Crutch", desc: "Turn obstacles into gold", url: "https://itch.io", section: "games" },
